@@ -2,31 +2,31 @@ public class Duration {
 	private int hours, minutes, seconds;
 	
 	public Duration(int hours, int minutes, int seconds){
-		this.hours=hours;
-		this.minutes=minutes;
-		this.seconds=seconds;
-		while(seconds>60){
+		while(seconds>=60){
 			seconds-=60;
 			minutes++;
 		}
-		while(minutes>60){
+		while(minutes>=60){
 			minutes-=60;
 			hours++;
 		}
+		this.hours=hours;
+		this.minutes=minutes;
+		this.seconds=seconds;
 	}
 	
 	public Duration(int totalSeconds){
-		this.hours=0;
-		this.minutes=0;
-		this.seconds=totalSeconds;
-		while(seconds>3600){
-			seconds-=3600;
+		while(totalSeconds>=3600){
+			totalSeconds-=3600;
 			hours++;
 		}
-		while(seconds>60){
+		while(totalSeconds>60){
 			seconds-=60;
 			minutes++;
 		}
+		this.hours=hours;
+		this.minutes=minutes;
+		this.seconds=totalSeconds;
 	}
 	
 	public int getSeconds(){
@@ -46,18 +46,19 @@ public class Duration {
 	}
 	
 	public Duration add(Duration others) {
-		hours = this.hours + others.hours;
-		minutes = this.minutes + others.minutes;
-		seconds = this.seconds + others.seconds;
-		if (seconds >= 60.0) {
-			seconds -= 60.0;
+		Duration sum = new Duration(hours, minutes, seconds);
+		sum.hours = this.hours + others.hours;
+		sum.minutes = this.minutes + others.minutes;
+		sum.seconds = this.seconds + others.seconds;
+		if (seconds >= 60) {
+			seconds -= 60;
 			minutes++;
 		}
 		if (minutes >= 60) {
 			minutes -= 60;
 			hours++;
 		}
-		return new Duration(hours, minutes, seconds);
+		return sum;
 	}
 	
 	public void increment(int secs){
@@ -73,16 +74,16 @@ public class Duration {
 	}
 	
 	public boolean equals(Duration other){
-		return this.equals(other);
+		return this.getTotalSeconds()==other.getTotalSeconds();
 	}
 	
 	public String toString(){
-		return this.hours+":"+this.minutes+":"+this.seconds;
+		return this.hours+":"+twoDigits(this.minutes)+":"+twoDigits(this.seconds);
 	}
 	
-	private static int twoDigits(int n){
-		if(n<10)return 0+n;
-		else return n;
+	private static String twoDigits(int n){
+		if(n<10)return "0"+n;
+		else return Integer.toString(n);
 	}
 }
 
