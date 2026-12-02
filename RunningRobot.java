@@ -17,6 +17,14 @@ public class RunningRobot {
 		moveTo(r, 0, 0);
 		System.out.println(r.sameSpot(d));
 		Robot b = new Robot("Bot", 0, 0);
+		int n=1;
+		while(b.distanceTo(d)<=20){
+			b.forward(n);
+			b.turnRight();
+			n++;
+		}
+		System.out.println(b);
+		System.out.println(b.getDistanceTravelled());
 	}
 	
 	public static void moveTo(Robot r, int targetX, int targetY){
