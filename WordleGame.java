@@ -9,13 +9,8 @@ public class WordleGame {
 		this.solved=false;
 	}
 	
-	public int getGuessesLeft(){
-		return guesses;
-	}
-	
-	public boolean isSolved(){
-		return solved;
-	}
+	public int getGuessesLeft(){ return guesses; }
+	public boolean isSolved(){ return solved; }
 	
 	public boolean isOver(){
 		return this.isSolved()==true || this.guesses<=0;
