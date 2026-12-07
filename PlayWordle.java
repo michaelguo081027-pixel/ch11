@@ -13,18 +13,19 @@ public class PlayWordle {
 		System.out.print(game.getGuessesLeft());
 		System.out.print(" guess left, enter your word here: ");
 		Guess = in.nextLine();
-		while(game.isOver()==false){
+		while(game.getGuessesLeft()>0){
 			System.out.println(game.guess(Guess));
 			System.out.print(game.getGuessesLeft());
 			System.out.print(" guess left, enter your word here: ");
-			Guess = in.nextLine();
+			if(game.isOver()==false)Guess=in.nextLine();
+			else break;
 		}
 		if(game.isSolved()==true){
 			System.out.print(game.guess(Guess));
-			System.out.println("! You find the word!");
+			System.out.println("--YOU WIN!");
 		}else{
 			System.out.print(game.guess(Guess));
-			System.out.println("! Better luck next time!");
+			System.out.println("--Better luck next time!");
 		}
 	}
 }
